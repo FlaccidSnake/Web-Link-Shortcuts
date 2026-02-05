@@ -109,6 +109,9 @@ If you encounter any issues or have suggestions for improvement:
 
 ## Changelog
 
+### Version 1.0.1
+- Added feature to link to programs not just websites
+
 ### Version 1.0.0
 - Initial release
 - Add, edit, delete, and reorder web links
