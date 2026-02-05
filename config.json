@@ -1,0 +1,19 @@
+{
+    "links": [
+        {
+            "emoji": "📚",
+            "title": "Anki Manual",
+            "url": "https://docs.ankiweb.net/"
+        },
+        {
+            "emoji": "🎓",
+            "title": "Anki Forums",
+            "url": "https://forums.ankiweb.net/"
+        },
+        {
+            "emoji": "🔍",
+            "title": "AnkiWeb",
+            "url": "https://ankiweb.net/"
+        }
+    ]
+}
