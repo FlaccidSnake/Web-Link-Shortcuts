@@ -39,27 +39,20 @@ After installing and restarting Anki, a panel appears on the right side of the m
 
 ## Troubleshooting
 
-    Bubbles don't appear: Restart Anki after installation and ensure at least one item is configured.
-
-    Local program won't open: Verify the full file path exists and has no typos.
-
-    Shortcut doesn't trigger: Confirm the shortcut matches an active Anki keybinding (e.g., shortcut:Shift+A while reviewing) and isn't overridden by another add-on.
+- **Bubbles don't appear**: Restart Anki after installation and ensure at least one item is configured.
+- **Local program won't open**: Verify the full file path exists and has no typos.
+- **Shortcut doesn't trigger**: Confirm the shortcut matches an active Anki keybinding (e.g., `shortcut:Shift+A` while reviewing) and isn't overridden by another add-on.
 
 ## Changelog
+
 ### Version 1.1.0
-
-    Added support for triggering in-program Anki keyboard shortcuts using the shortcut: prefix (e.g., shortcut:Shift+A).
-
-    Added a Record Shortcut… button in the Add/Edit dialog to capture key combinations automatically.
-
-    Prevented bubble clicks from stealing keyboard focus from the Reviewer or Browser.
+- Added support for triggering in-program Anki keyboard shortcuts using the `shortcut:` prefix (e.g., `shortcut:Shift+A`).
+- Added a **Record Shortcut…** button in the Add/Edit dialog to capture key combinations automatically.
+- Prevented bubble clicks from stealing keyboard focus from the Reviewer or Browser.
 
 ### Version 1.0.1
-
-    Added feature to link to local programs and files, not just websites.
+- Added feature to link to local programs and files, not just websites.
 
 ### Version 1.0.0
-
-    Initial release.
-
-    Add, edit, delete, and reorder web links with customizable emoji icons and hover titles.
+- Initial release.
+- Add, edit, delete, and reorder web links with customizable emoji icons and hover titles.
