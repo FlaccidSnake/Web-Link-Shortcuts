@@ -2,30 +2,7 @@
     "package": "web_links_addon",
     "name": "Web Links Bubbles",
     "author": "FlaccidSnake",
-    "version": "1.0.1",
-    "min_point_version": 45,
-    "max_point_version": 0,
-    "homepage": "",
-    "conflicts": [],
-    "mod": 0,
-    "config": {
-        "links": [
-            {
-                "emoji": "📚",
-                "title": "Anki Manual",
-                "url": "https://docs.ankiweb.net/"
-            },
-            {
-                "emoji": "🎓",
-                "title": "Anki Forums",
-                "url": "https://forums.ankiweb.net/"
-            },
-            {
-                "emoji": "🔍",
-                "title": "AnkiWeb",
-                "url": "https://ankiweb.net/"
-            }
-        ]
-    },
-    "config_editor_will_show_hook": "config_dialog:show_config_dialog"
+    "homepage": "https://github.com/FlaccidSnake/Web-Link-Shortcuts",
+    "version": "1.1.0",
+    "min_point_version": 45
 }

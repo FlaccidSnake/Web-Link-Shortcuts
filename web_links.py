@@ -1,7 +1,7 @@
 """
 Web Links Addon - Main functionality
 Adds customizable web link bubbles to the Anki main window.
-Supports opening Web Links AND Local Programs.
+Supports opening Web Links, Local Programs, AND In-Program Shortcuts.
 """
 
 from aqt import mw, gui_hooks
@@ -12,6 +12,12 @@ from aqt.qt import (
     Qt,
     QMenu,
     QDockWidget,
+    QKeySequence,
+    QKeyEvent,
+    QEvent,
+    QShortcut,
+    QAction,
+    QApplication,
 )
 from aqt.utils import openLink, showInfo
 import json
@@ -19,6 +25,7 @@ import os
 import sys
 import subprocess
 import platform
+
 
 class WebLinkBubble(QPushButton):
     """A single web link bubble button."""
@@ -29,8 +36,9 @@ class WebLinkBubble(QPushButton):
         self.title = title
         self.url = url
         
-        # Set fixed size first
+        # Set fixed size and prevent stealing focus from reviewer/browser
         self.setFixedSize(45, 45)
+        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         
         # Set the emoji text
         self.setText(emoji)
@@ -105,17 +113,62 @@ class WebLinkBubble(QPushButton):
             """)
 
     def handle_click(self):
-        """Decide whether to open a web link or a local program."""
+        """Decide whether to trigger a shortcut, open a web link, or open a local program."""
         path = self.url.strip()
         
-        # Check if it looks like a web URL
-        if path.startswith("http://") or path.startswith("https://") or path.startswith("www."):
+        if path.lower().startswith("shortcut:"):
+            shortcut_str = path.split(":", 1)[1].strip()
+            self.trigger_shortcut(shortcut_str)
+        elif path.startswith(("http://", "https://", "www.")):
             if path.startswith("www."):
                 path = "https://" + path
             openLink(path)
         else:
             # Assume it is a local file or program
             self.open_local_program(path)
+
+    def trigger_shortcut(self, shortcut_str: str):
+        """Trigger an in-program QShortcut, QAction, or key press."""
+        seq = QKeySequence(shortcut_str)
+        if seq.isEmpty():
+            showInfo(f"Invalid shortcut:\n{shortcut_str}")
+            return
+
+        # 1. Match enabled QShortcuts and QActions on the active window / main window
+        roots = [w for w in (QApplication.activeWindow(), mw) if w is not None]
+        seen = set()
+        for root in roots:
+            for sc in root.findChildren(QShortcut):
+                if id(sc) not in seen and sc.isEnabled() and sc.key() == seq:
+                    seen.add(id(sc))
+                    sc.activated.emit()
+                    return
+
+            for act in root.findChildren(QAction):
+                if id(act) not in seen and act.isEnabled() and act.shortcut() == seq:
+                    seen.add(id(act))
+                    act.trigger()
+                    return
+
+        # 2. Fallback: send a raw key press/release event to the focused widget
+        try:
+            # Qt6
+            comb = seq[0]
+            key = comb.key()
+            mods = comb.keyboardModifiers()
+        except AttributeError:
+            # Qt5
+            val = seq[0]
+            key = val & 0x01FFFFFF
+            mods = Qt.KeyboardModifier(val & 0xFE000000)
+
+        target = QApplication.focusWidget() or mw
+        text = seq.toString(QKeySequence.SequenceFormat.PortableText)
+        if len(text) > 1:
+            text = ""
+
+        QApplication.sendEvent(target, QKeyEvent(QEvent.Type.KeyPress, key, mods, text))
+        QApplication.sendEvent(target, QKeyEvent(QEvent.Type.KeyRelease, key, mods, text))
 
     def open_local_program(self, path):
         """Launch a local program or file in a cross-platform way."""
